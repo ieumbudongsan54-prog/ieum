@@ -53,10 +53,11 @@ a{color:inherit}
 .pf{width:132px;height:132px;border-radius:50%;object-fit:cover;margin:26px auto 0;display:block;border:4px solid #fff;box-shadow:0 0 0 1.5px var(--pink),0 10px 24px -8px rgba(40,34,20,.45);position:relative;z-index:1}
 .logo{width:96px;height:auto;margin:30px auto 8px;display:block}
 .pf:not([hidden])+.logo{width:64px;margin-top:14px}
-.pf[hidden],.logo[hidden],.kind:empty{display:none}
+.pf[hidden],.logo[hidden],.kind:empty,.suf:empty{display:none}
 .front h1{font-size:27px}
 .front h1{font-size:30px;font-weight:900;letter-spacing:-.01em;margin:6px 0 2px;line-height:1.2}
 .front .kind{font-size:13px;letter-spacing:.32em;color:var(--deep);margin-right:-.32em}
+.front .suf{font-size:14px;font-weight:500;letter-spacing:.08em;margin:2px -.08em 0 0}
 .orn{display:flex;align-items:center;gap:10px;width:62%;margin:18px auto 16px;color:var(--pink)}
 .orn::before,.orn::after{content:"";flex:1;height:1px;background:currentColor;opacity:.6}
 .orn i{width:7px;height:7px;transform:rotate(45deg);border:1px solid currentColor}
@@ -129,6 +130,7 @@ footer{font-size:12px;color:var(--mute);text-align:center;margin-top:20px;line-h
       <img class="pf" id="photo" alt="대표 사진" hidden>
       <img class="logo" id="logo" alt="로고" hidden>
       <h1 class="serif" id="fName"></h1>
+      <div class="suf serif" id="fSuf"></div>
       <div class="kind serif" id="fKind"></div>
       <div class="orn"><i></i></div>
       <div class="who serif"><span id="fPos"></span><b id="fCeo"></b></div>
@@ -178,7 +180,10 @@ const won=v=>{const e=Math.floor(v/10000),m=v%10000;return (e?e+'억':'')+(e&&m?
 const toast=t=>{const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),1800)};
 
 document.title=`${OFFICE.cardName}${OFFICE.ceo?' · '+OFFICE.ceo+' 대표':''} 모바일 명함`;
-$('fName').textContent=OFFICE.cardName;$('fCeo').textContent=OFFICE.ceo||'';$('fPos').textContent=OFFICE.position||'대표 공인중개사';$('fKind').textContent=OFFICE.slogan||'';
+$('fName').textContent=OFFICE.cardName;
+// 등록 상호에서 짧은 상호 뒤에 남는 말(예: 공인중개사사무소)은 아래에 작게 보여 줘요
+const at=(O.name||'').indexOf(OFFICE.cardName);$('fSuf').textContent=at<0?'':O.name.slice(at+OFFICE.cardName.length).trim();
+$('fCeo').textContent=OFFICE.ceo||'';$('fPos').textContent=OFFICE.position||'대표 공인중개사';$('fKind').textContent=OFFICE.slogan||'';
 if(!OFFICE.ceo)$('fPos').parentNode.remove();
 if(OFFICE.logo){$('logo').src=OFFICE.logo;$('logo').alt=OFFICE.cardName+' 로고';$('logo').hidden=false;document.querySelector('link[rel=icon]').href=OFFICE.logo}
 $('tDate').textContent=`오늘의 ${AREA} 시세`;$('bTitle').textContent=`오늘의 ${AREA}`;
