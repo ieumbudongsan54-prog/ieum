@@ -1,21 +1,52 @@
 {
   "office": {
-    "name": "",
-    "ceo": "",
-    "position": "대표 공인중개사",
-    "phone": "",
-    "mobile": "",
-    "regNo": "",
-    "bizNo": "",
-    "address": "",
+    "name": "부동산이즈이음부동산공인중개사사무소",
+    "ceo": "전혜원",
+    "position": "대표",
+    "phone": "031-235-0014",
+    "mobile": "010-4107-0060",
+    "regNo": "41113-2024-00092",
+    "bizNo": "206-35-01405",
+    "address": "경기도 수원시 권선구 매탄로 11, 상가동 204호",
     "kakao": "",
     "slogan": "",
     "callMobile": true,
-    "logo": "",
-    "photo": ""
+    "logo": "인쇄용_파랑_파랑.png",
+    "photo": "프로필(증명).jpg"
   },
-  "area": "",
+  "area": "권선,곡반정,매탄",
   "color": "#1f5fd1",
-  "regions": [],
-  "groups": []
+  "regions": [
+    {
+      "code": "41113",
+      "name": "경기 수원시 권선구"
+    },
+    {
+      "code": "41117",
+      "name": "경기 수원시 영통구"
+    }
+  ],
+  "groups": [
+    {
+      "name": "곡반정",
+      "code": "41113",
+      "dongs": [
+        "곡반정동"
+      ]
+    },
+    {
+      "name": "권선",
+      "code": "41113",
+      "dongs": [
+        "권선동"
+      ]
+    },
+    {
+      "name": "매탄",
+      "code": "41117",
+      "dongs": [
+        "매탄동"
+      ]
+    }
+  ]
 }
