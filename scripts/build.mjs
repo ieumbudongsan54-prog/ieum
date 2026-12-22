@@ -38,7 +38,7 @@ const names = cfg.groups.map(g => g.name).join('·');
 const PAGES = {
   'index.html': { title: cfg.title, desc: cfg.description || `${O.name}에서 알려 드리는 ${names} 아파트 실거래가와 신고가. 지도에서 바로 확인하세요. 매일 새벽 갱신.`, og: 'og.png' },
   'news.html': { title: `${cfg.area} 부동산 뉴스`, desc: `${O.name}에서 매일 새벽 모아 드리는 ${names} 재건축·분양·시세 소식.`, og: 'og-news.png' },
-  'card.html': { title: `${O.name}${O.ceo ? ` · ${O.ceo} 대표` : ''}`, desc: `오늘의 ${cfg.area} 신고가와 부동산 뉴스가 매일 새로 담기는 명함이에요. 눌러서 뒤집어 보세요.`, og: 'og-card.png' },
+  'card.html': { title: `${O.cardName}${O.ceo ? ` · ${O.ceo} 대표` : ''}`, desc: `오늘의 ${cfg.area} 신고가와 부동산 뉴스가 매일 새로 담기는 명함이에요. 눌러서 뒤집어 보세요.`, og: 'og-card.png' },
 };
 if (cfg.shop) PAGES['shop.html'] = { title: `${cfg.area} 상가 실거래가`, desc: `${O.name}에서 알려 드리는 ${names} 상가·사무실·건물 매매 실거래가. 매일 새벽 갱신.`, og: 'og.png' };
 for (const [file, p] of Object.entries(PAGES)) {
@@ -47,7 +47,7 @@ for (const [file, p] of Object.entries(PAGES)) {
     `<meta name="description" content="${attr(p.desc)}">`,
     `<meta property="og:type" content="website">`,
     site && `<meta property="og:url" content="${attr(url)}">`,
-    `<meta property="og:site_name" content="${attr(O.name)}">`,
+    `<meta property="og:site_name" content="${attr(file === 'card.html' ? O.cardName : O.name)}">`,
     `<meta property="og:title" content="${attr(p.title)}">`,
     `<meta property="og:description" content="${attr(p.desc)}">`,
     `<meta property="og:image" content="${attr(site + p.og)}">`,

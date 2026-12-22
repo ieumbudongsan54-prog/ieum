@@ -53,15 +53,16 @@ a{color:inherit}
 .pf{width:132px;height:132px;border-radius:50%;object-fit:cover;margin:26px auto 0;display:block;border:4px solid #fff;box-shadow:0 0 0 1.5px var(--pink),0 10px 24px -8px rgba(40,34,20,.45);position:relative;z-index:1}
 .logo{width:96px;height:auto;margin:30px auto 8px;display:block}
 .pf:not([hidden])+.logo{width:64px;margin-top:14px}
-.pf[hidden],.logo[hidden],.kind:empty{display:none}
+.pf[hidden],.logo[hidden],.kind:empty,.suf:empty{display:none}
 .front h1{font-size:27px}
 .front h1{font-size:30px;font-weight:900;letter-spacing:-.01em;margin:6px 0 2px;line-height:1.2}
 .front .kind{font-size:13px;letter-spacing:.32em;color:var(--deep);margin-right:-.32em}
+.front .suf{font-size:14px;font-weight:500;letter-spacing:.08em;margin:2px -.08em 0 0}
 .orn{display:flex;align-items:center;gap:10px;width:62%;margin:18px auto 16px;color:var(--pink)}
 .orn::before,.orn::after{content:"";flex:1;height:1px;background:currentColor;opacity:.6}
 .orn i{width:7px;height:7px;transform:rotate(45deg);border:1px solid currentColor}
 .who{font-size:15px;color:var(--deep)}
-.who b{display:block;font-size:26px;font-weight:700;color:var(--wine);letter-spacing:.12em;margin-top:2px}
+.who b{display:block;font-size:20px;font-weight:700;color:var(--wine);letter-spacing:.12em;margin-top:2px}
 .tels{margin-top:14px;display:flex;flex-direction:column;gap:2px}
 .tels small{font-family:"Pretendard Variable",Pretendard,sans-serif;font-size:12px;font-weight:700;color:var(--deep);margin-right:8px;letter-spacing:.04em;vertical-align:3px}
 .tel{font-size:22px;font-weight:700;letter-spacing:.02em;text-decoration:none;color:var(--wine)}
@@ -129,6 +130,7 @@ footer{font-size:12px;color:var(--mute);text-align:center;margin-top:20px;line-h
       <img class="pf" id="photo" alt="대표 사진" hidden>
       <img class="logo" id="logo" alt="로고" hidden>
       <h1 class="serif" id="fName"></h1>
+      <div class="suf serif" id="fSuf"></div>
       <div class="kind serif" id="fKind"></div>
       <div class="orn"><i></i></div>
       <div class="who serif"><span id="fPos"></span><b id="fCeo"></b></div>
@@ -169,17 +171,21 @@ footer{font-size:12px;color:var(--mute);text-align:center;margin-top:20px;line-h
 <script>
 T.boot(CFG=>{
 const O=CFG.office;
-const OFFICE={...O,phone:O.phone||'',mobile:O.mobile||'',kakao:O.kakao||'',address:O.address||'',mapQuery:O.mapQuery||O.address||O.name||''};
+// 명함에는 짧은 상호(cardName)를, 맨 아래 정보에는 등록된 상호(name)를 보여 줘요
+const OFFICE={...O,cardName:O.cardName||O.name||'',phone:O.phone||'',mobile:O.mobile||'',kakao:O.kakao||'',address:O.address||'',mapQuery:O.mapQuery||O.address||O.name||''};
 const REGN=CFG.groups,AREA=CFG.area;
 const $=id=>document.getElementById(id);
 const esc=T.esc;
 const won=v=>{const e=Math.floor(v/10000),m=v%10000;return (e?e+'억':'')+(e&&m?' ':'')+(m?m.toLocaleString('ko-KR')+'만':'')};
 const toast=t=>{const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),1800)};
 
-document.title=`${OFFICE.name}${OFFICE.ceo?' · '+OFFICE.ceo+' 대표':''} 모바일 명함`;
-$('fName').textContent=OFFICE.name;$('fCeo').textContent=OFFICE.ceo||'';$('fPos').textContent=OFFICE.position||'대표 공인중개사';$('fKind').textContent=OFFICE.slogan||'';
+document.title=`${OFFICE.cardName}${OFFICE.ceo?' · '+OFFICE.ceo+' 대표':''} 모바일 명함`;
+$('fName').textContent=OFFICE.cardName;
+// 등록 상호에서 짧은 상호 뒤에 남는 말(예: 공인중개사사무소)은 아래에 작게 보여 줘요
+const at=(O.name||'').indexOf(OFFICE.cardName);$('fSuf').textContent=at<0?'':O.name.slice(at+OFFICE.cardName.length).trim();
+$('fCeo').textContent=OFFICE.ceo||'';$('fPos').textContent=OFFICE.position||'대표 공인중개사';$('fKind').textContent=OFFICE.slogan||'';
 if(!OFFICE.ceo)$('fPos').parentNode.remove();
-if(OFFICE.logo){$('logo').src=OFFICE.logo;$('logo').alt=OFFICE.name+' 로고';$('logo').hidden=false;document.querySelector('link[rel=icon]').href=OFFICE.logo}
+if(OFFICE.logo){$('logo').src=OFFICE.logo;$('logo').alt=OFFICE.cardName+' 로고';$('logo').hidden=false;document.querySelector('link[rel=icon]').href=OFFICE.logo}
 $('tDate').textContent=`오늘의 ${AREA} 시세`;$('bTitle').textContent=`오늘의 ${AREA}`;
 $('lMarketT').textContent=`${AREA} 아파트 실거래가`;if(CFG.shop)document.querySelector('.links a.lk.dark').insertAdjacentHTML('beforebegin',`<a class="lk" href="shop.html"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.5-5h15L21 9"/><path d="M4 9v11h16V9"/><path d="M3 9h18"/><path d="M9 20v-6h6v6"/></svg></span><span><b>${T.esc(AREA)} 상가 실거래가</b><small>상가·사무실·건물 매매 · 매일 새벽 갱신</small></span><span class="go">›</span></a>`);$('lNewsT').textContent=`${AREA} 부동산 뉴스`;$('lNews').textContent=`${REGN.join('·')} 소식`;
 const tel=OFFICE.phone.replace(/[^0-9]/g,''),mob=OFFICE.mobile.replace(/[^0-9]/g,'');
@@ -192,7 +198,7 @@ if(OFFICE.kakao)$('aKakao').href=OFFICE.kakao;else $('aKakao').remove();
 if(!!mob!==!!OFFICE.kakao&&document.querySelector('.acts .wide'))document.querySelector('.acts .wide').style.gridColumn='1/-1';
 $('fAddr').textContent=OFFICE.address;
 if(!OFFICE.photo&&!OFFICE.logo)document.querySelector('.front').style.minHeight='400px';
-if(OFFICE.photo){$('photo').src=OFFICE.photo;$('photo').alt=(OFFICE.ceo||OFFICE.name)+' 사진';$('photo').hidden=false}
+if(OFFICE.photo){$('photo').src=OFFICE.photo;$('photo').alt=(OFFICE.ceo||OFFICE.cardName)+' 사진';$('photo').hidden=false}
 $('aMap').href='https://map.naver.com/p/search/'+encodeURIComponent(OFFICE.mapQuery);
 $('foot').innerHTML=[[OFFICE.name,OFFICE.ceo&&'대표 '+OFFICE.ceo,OFFICE.regNo&&'등록번호 '+OFFICE.regNo].filter(Boolean).map(esc).join(' · '),esc(OFFICE.address),'실거래가: 국토교통부 공개 자료 · 뉴스: 구글 뉴스'].filter(Boolean).join('<br>');
 
@@ -207,15 +213,15 @@ else setTimeout(()=>{if(!flip.classList.contains('on')){flip.classList.add('peek
 
 // 연락처 저장 (vCard)
 $('aSave').onclick=()=>{
-  const nm=OFFICE.ceo||OFFICE.name;const v=['BEGIN:VCARD','VERSION:3.0',`N:${nm.slice(0,1)};${nm.slice(1)};;;`,`FN:${nm}`,`ORG:${OFFICE.name}`,`TITLE:${OFFICE.position||'대표 공인중개사'}`,
+  const nm=OFFICE.ceo||OFFICE.cardName;const v=['BEGIN:VCARD','VERSION:3.0',`N:${nm.slice(0,1)};${nm.slice(1)};;;`,`FN:${nm}`,`ORG:${OFFICE.cardName}`,`TITLE:${OFFICE.position||'대표 공인중개사'}`,
     ...(OFFICE.mobile?[`TEL;TYPE=CELL:${OFFICE.mobile}`]:[]),...(OFFICE.phone?[`TEL;TYPE=WORK,VOICE:${OFFICE.phone}`]:[]),`ADR;TYPE=WORK:;;${OFFICE.address};;;;대한민국`,`URL:${location.origin+location.pathname}`,'END:VCARD'].join('\r\n');
-  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([v],{type:'text/vcard;charset=utf-8'}));a.download=`${OFFICE.name}${OFFICE.ceo?'_'+OFFICE.ceo:''}.vcf`;
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([v],{type:'text/vcard;charset=utf-8'}));a.download=`${OFFICE.cardName}${OFFICE.ceo?'_'+OFFICE.ceo:''}.vcf`;
   document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);toast('연락처 파일을 열면 저장돼요');
 };
 // 보내기 (카톡 등)
 $('aShare').onclick=async()=>{
-  const url=location.origin+location.pathname,text=`${OFFICE.name}${OFFICE.ceo?' '+OFFICE.ceo+' 대표':''} 명함이에요. 오늘의 ${AREA} 시세와 뉴스도 함께 보세요.`;
-  if(navigator.share){try{await navigator.share({title:OFFICE.name,text,url});return}catch(e){if(e.name==='AbortError')return}}
+  const url=location.origin+location.pathname,text=`${OFFICE.cardName}${OFFICE.ceo?' '+OFFICE.ceo+' 대표':''} 명함이에요. 오늘의 ${AREA} 시세와 뉴스도 함께 보세요.`;
+  if(navigator.share){try{await navigator.share({title:OFFICE.cardName,text,url});return}catch(e){if(e.name==='AbortError')return}}
   try{await navigator.clipboard.writeText(text+' '+url);toast('주소를 복사했어요. 카톡에 붙여 넣으세요')}catch(e){toast('주소: '+url)}
 };
 
