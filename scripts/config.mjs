@@ -22,7 +22,7 @@ export function loadConfig() {
   }
   const o = raw.office || {};
   const office = {
-    name: s(o.name), ceo: s(o.ceo), position: s(o.position) || '대표 공인중개사',
+    name: s(o.name), cardName: s(o.cardName) || s(o.name), ceo: s(o.ceo), position: s(o.position) || '대표 공인중개사',
     regNo: s(o.regNo), bizNo: s(o.bizNo), address: s(o.address), mapQuery: s(o.mapQuery),
     phone: s(o.phone), mobile: s(o.mobile), kakao: s(o.kakao), slogan: s(o.slogan),
     logo: s(o.logo), photo: s(o.photo), blog: s(o.blog), callMobile: o.callMobile !== false,
