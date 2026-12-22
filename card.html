@@ -17,8 +17,10 @@
 :root{color-scheme:light dark;--bg:var(--cbg);--up:#d81b47;--upd:#ff7d9b;--cream:color-mix(in srgb,var(--gold) 12%,#fff)}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
-  background-image:radial-gradient(120% 60% at 50% -10%,light-dark(var(--paper2),var(--wine)) 0,transparent 70%);min-height:100dvh}
+body{margin:0;color:var(--ink);font:16px/1.55 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  /* 로고의 남색과 어울리는 짙은 파랑 바탕 (대표 색에서 만들어요) */
+  background:linear-gradient(180deg,color-mix(in srgb,var(--pink) 62%,#000) 0,color-mix(in srgb,var(--pink) 40%,#000) 100%) fixed;min-height:100dvh}
+#cr{color:#fff!important}
 .wrap{max-width:440px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top)) 16px calc(28px + env(safe-area-inset-bottom))}
 .serif{font-family:"Noto Serif KR","Nanum Myeongjo","AppleMyungjo",serif}
 a{color:inherit}
@@ -97,7 +99,7 @@ a{color:inherit}
 .acts{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:18px}
 .acts .act{grid-column:span 2}.acts .wide{grid-column:span 3;flex-direction:row;gap:8px;min-height:56px;font-size:16px}
 .act.kakao{background:#fee500;border-color:#fee500;color:#191600}.act.kakao svg{color:#191600}
-.acts .call{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:8px;background:var(--wine);color:#fff;text-decoration:none;border-radius:16px;min-height:56px;font-size:18px;font-weight:800;box-shadow:0 8px 18px -8px rgba(40,34,20,.7)}
+.acts .call{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:8px;background:var(--pink);color:var(--on);text-decoration:none;border-radius:16px;min-height:56px;font-size:18px;font-weight:800;box-shadow:0 8px 18px -8px rgba(40,34,20,.7)}
 .act{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:16px;min-height:72px;font:inherit;font-size:13px;font-weight:700;color:var(--ink);text-decoration:none;cursor:pointer}
 .act svg,.call svg{width:22px;height:22px;flex:none}
 .act svg{color:var(--pink2)}
@@ -108,7 +110,7 @@ a{color:inherit}
 .lk b{display:block;font-size:15px}
 .lk small{font-size:12.5px;color:var(--mute)}
 .lk .go{margin-left:auto;color:var(--mute)}
-footer{font-size:12px;color:var(--mute);text-align:center;margin-top:20px;line-height:1.6;word-break:keep-all}
+footer{font-size:12px;color:rgba(255,255,255,.78);text-align:center;margin-top:20px;line-height:1.6;word-break:keep-all}
 .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:var(--wine2);color:#fff;padding:10px 16px;border-radius:999px;font-size:14px;opacity:0;transition:.25s;pointer-events:none;z-index:9}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 @media (prefers-reduced-motion:reduce){.flip,.tick .roll div{transition:none}.flip.peek{animation:none}.live i{animation:none}}
