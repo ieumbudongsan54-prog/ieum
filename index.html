@@ -167,7 +167,7 @@ $('office').innerHTML=[OFFICE.name?esc(OFFICE.name):blank('사무소 이름'),OF
 
 const toast=t=>{const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),1800)};
 const copy=async t=>{try{await navigator.clipboard.writeText(t);toast('복사했어요')}catch(e){toast('복사가 막혀 있어요')}};
-$('shareTop').onclick=()=>copy(`${OFFICE.name||''} ${CFG.title} ${location.href}`.trim());
+$('shareTop').onclick=()=>copy(`${OFFICE.name||''} ${CFG.title} ${T.shareUrl()}`.trim());
 
 const dayStr=d=>{const t=new Date((DB.b+d)*864e5);return {y:t.getUTCFullYear(),m:t.getUTCMonth()+1,d:t.getUTCDate(),w:DOW[t.getUTCDay()]}};
 const pad=n=>String(n).padStart(2,'0');

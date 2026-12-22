@@ -42,7 +42,7 @@
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
   // 빌드 때 페이지 안에 넣어 둔 설정(window.CFG)을 쓰고, 없으면 config.json 을 읽어요
   function boot(run) {
-    const go = cfg => { theme(cfg.color); run(cfg); credit(); };
+    const go = cfg => { theme(cfg.color); run(cfg); credit(); fresh(); };
     if (window.CFG) go(window.CFG);
     else fetch('config.json', { cache: 'no-cache' }).then(r => r.json()).then(raw => go(normalize(raw))).catch(() => go(normalize({})));
   }
@@ -63,5 +63,17 @@
     d.style.cssText = 'text-align:center;font-size:11px;letter-spacing:.02em;opacity:.38;padding:6px 0 calc(18px + env(safe-area-inset-bottom));color:inherit';
     document.body.appendChild(d);
   }
-  window.T = { theme, boot, esc };
+  // 카톡 등이 저장해 둔 예전 화면이면, 최신 버전 주소(?v=)로 한 번만 다시 열어요
+  const ver = () => (window.CFG && window.CFG.ver) || '';
+  const withVer = v => { const u = new URL(location.href); if (v) u.searchParams.set('v', v); return u.href; };
+  const shareUrl = () => withVer(ver());
+  function fresh() {
+    if (!ver() || window.OGTYPE) return;
+    fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(t => {
+      const v = t.trim();
+      if (/^\d{12}$/.test(v) && v > ver() && new URLSearchParams(location.search).get('v') !== v) location.replace(withVer(v));
+    }).catch(() => {});
+  }
+  addEventListener('pageshow', e => { if (e.persisted) fresh(); });
+  window.T = { theme, boot, esc, shareUrl };
 })();
