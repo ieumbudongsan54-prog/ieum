@@ -32,7 +32,10 @@ if (site && !site.endsWith('/')) site += '/';
 
 // 페이지에 넣을 설정 (화면에 필요한 것만)
 const O = cfg.office;
-const client = { office: O, color: cfg.color, area: cfg.area, groups: cfg.groups.map(g => g.name), title: cfg.title, site, shop: cfg.shop };
+// 버전: 만든 시각(한국 시간). 예전 화면이 저장돼 있어도 새 화면을 찾아가게 해요
+const VER = new Date(Date.now() + 9 * 36e5).toISOString().replace(/\D/g, '').slice(0, 12);
+writeFileSync(new URL('version.txt', OUT), VER);
+const client = { ver: VER, office: O, color: cfg.color, area: cfg.area, groups: cfg.groups.map(g => g.name), title: cfg.title, site, shop: cfg.shop };
 const inject = html => html.replace('/*CFG*/null', JSON.stringify(client).replace(/</g, '\\u003c'));
 const names = cfg.groups.map(g => g.name).join('·');
 const PAGES = {
@@ -50,11 +53,11 @@ for (const [file, p] of Object.entries(PAGES)) {
     `<meta property="og:site_name" content="${attr(file === 'card.html' ? O.cardName : O.name)}">`,
     `<meta property="og:title" content="${attr(p.title)}">`,
     `<meta property="og:description" content="${attr(p.desc)}">`,
-    `<meta property="og:image" content="${attr(site + p.og)}">`,
+    `<meta property="og:image" content="${attr(`${site}${p.og}?v=${VER}`)}">`,
     `<meta property="og:image:width" content="1200">`, `<meta property="og:image:height" content="630">`,
     `<meta name="twitter:card" content="summary_large_image">`,
   ].filter(Boolean).join('\n');
-  let html = inject(read(file)).replace('<!--META-->', meta).replace(/<title>[^<]*<\/title>/, `<title>${attr(p.title)}</title>`);
+  let html = inject(read(file)).replace('src="assets/theme.js"', `src="assets/theme.js?v=${VER}"`).replace('<!--META-->', meta).replace(/<title>[^<]*<\/title>/, `<title>${attr(p.title)}</title>`);
   writeFileSync(new URL(file, OUT), html);
 }
 

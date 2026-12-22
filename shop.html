@@ -118,7 +118,7 @@ if(O.logo){$('logo').innerHTML=`<img alt="${esc(O.name)} 로고" src="${esc(O.lo
 const PH=(O.callMobile&&O.mobile)||O.phone||O.mobile||'';$('callNo').textContent=PH;if(PH)$('call').href='tel:'+PH.replace(/[^0-9]/g,'');else $('call').remove();
 $('office').textContent=[O.name,O.ceo&&'대표 '+O.ceo,O.regNo&&'등록번호 '+O.regNo,O.address,O.phone].filter(Boolean).join(' · ');
 const toast=t=>{const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),1800)};
-$('shareTop').onclick=async()=>{const t=`${O.name} ${CFG.area} 상가 실거래가`;try{if(navigator.share)await navigator.share({title:t,url:location.href});else{await navigator.clipboard.writeText(`${t} ${location.href}`);toast('링크를 복사했어요')}}catch(e){}};
+$('shareTop').onclick=async()=>{const t=`${O.name} ${CFG.area} 상가 실거래가`;try{if(navigator.share)await navigator.share({title:t,url:T.shareUrl()});else{await navigator.clipboard.writeText(`${t} ${T.shareUrl()}`);toast('링크를 복사했어요')}}catch(e){}};
 
 const won=m=>{m=Math.round(m);const e=Math.floor(m/1e4),r=m%1e4;return e?(r?`${e}억 ${r.toLocaleString()}`:`${e}억`):`${r.toLocaleString()}만`};
 const PY=3.3058;
